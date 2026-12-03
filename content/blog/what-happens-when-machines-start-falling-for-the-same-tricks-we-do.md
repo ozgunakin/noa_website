@@ -1,5 +1,4 @@
 ---
-featured: true
 title: "What Happens When Machines Start Falling for the Same Tricks We Do?"
 date: "2026-09-18"
 author: "NOA"
