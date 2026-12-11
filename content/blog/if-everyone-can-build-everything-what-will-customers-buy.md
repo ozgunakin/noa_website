@@ -6,7 +6,6 @@ category: "Work & AI"
 description: "AI is making it easier for everyone to build products. As features start to look alike, what customers pay for is changing."
 slug: "if-everyone-can-build-everything-what-will-customers-buy"
 cover_image: "/images/journal/if-everyone-can-build-everything-cover.png"
-featured: true
 ---
 
 # If Everyone Can Build Everything, What Will Customers Buy?
