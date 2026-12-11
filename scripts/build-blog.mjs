@@ -14,13 +14,21 @@ const SITE_URL = 'https://notonlyartificial.com';
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slugify = (s) => String(s).toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
 const formatDate = (d, lang = 'en') => new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-const formatHomeDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric', timeZone: 'UTC' });
 
 // alternates: [{ lang, path }] for hreflang links between language editions.
 const alternateLinks = (alternates = []) => alternates
   .map(a => `\n  <link rel="alternate" hreflang="${a.lang}" href="${SITE_URL}${a.path}">`).join('');
 
-const page = ({ title, description, body, lang = 'en', alternates }) => `<!doctype html>
+const NAV = [['/ai-office/', 'AI Office', 'ai-office'], ['/blog/', 'Journal', 'journal'], ['/approach/', 'Our Approach', 'approach']];
+const navLinks = (current) => NAV.map(([href, label, key]) => `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+const siteHeader = (current) => `<header class="site-header wrap">
+  <a class="brand" href="/" aria-label="Not Only Artificial home"><img src="/assets/responsive/logo-white-576.webp" alt="Not Only Artificial" width="1889" height="398"></a>
+  <nav class="site-nav" aria-label="Main navigation">${navLinks(current)}<a class="hello" href="mailto:hello@notonlyartificial.com">Say hello</a></nav>
+  <details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation">${navLinks(current)}<a href="mailto:hello@notonlyartificial.com">Say hello</a></nav></details>
+</header>`;
+const siteFooter = `<footer class="site-footer wrap"><a href="/" aria-label="Not Only Artificial home"><img src="/assets/responsive/logo-white-576.webp" alt="Not Only Artificial" width="1889" height="398"></a><span>Not anti-AI. Anti AI-for-everything. · © 2026 Not Only Artificial</span></footer>`;
+
+const page = ({ title, description, body, lang = 'en', alternates, current = 'journal' }) => `<!doctype html>
 <html lang="${lang}">
 <head>
   <!-- Google tag (gtag.js) -->
@@ -33,66 +41,72 @@ const page = ({ title, description, body, lang = 'en', alternates }) => `<!docty
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#040a30">
+  <meta name="theme-color" content="#09090b">
   <meta name="description" content="${escapeHtml(description)}">
   <title>${escapeHtml(title)}</title>${alternateLinks(alternates)}
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap">
-  <a class="brand" href="/" aria-label="Not Only Artificial home"><img class="brand-logo" src="/assets/logo-navy.webp" alt="Not Only Artificial" width="1916" height="400"></a>
-  <nav aria-label="Main navigation"><a href="/ai-office/">AI Office</a><a href="/blog/">Journal</a><a href="/approach/">Our approach</a><a href="mailto:hello@notonlyartificial.com">Say hello</a></nav>
-</header>
+<a class="skip-link" href="#main">${lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
+${siteHeader(current)}
 ${body}
-<footer class="site-footer">
-  <div class="wrap site-footer-inner">
-    <a class="brand" href="/" aria-label="Not Only Artificial home"><img class="brand-logo" src="/assets/logo-white.webp" alt="Not Only Artificial" width="1889" height="398"></a>
-    <span>© 2026 Not Only Artificial</span>
-  </div>
-</footer>
-<script src="/script.js"></script>
+${siteFooter}
+<script src="/site.js"></script>
 </body>
 </html>
 `;
 
-const meta = (p) => `<span class="blog-meta"><span>${escapeHtml(p.category)}</span><time datetime="${escapeHtml(p.date)}">${formatDate(p.date, p.lang)}</time><span>${p.readingMinutes} ${p.lang === 'tr' ? 'dk okuma' : 'min read'}</span></span>`;
-
-const collaborationNote = `<aside class="collaboration-note"><h2>Human judgment. AI research. Shared work.</h2><p>These essays are created through human–AI collaboration. AI helps us find sources, explore connections, and synthesize research. We bring context, critical judgment, and editorial direction—and take responsibility for what we publish.</p></aside>`;
+const T = {
+  en: { minRead: 'min read', journal: '← The Journal', all: 'All', questions: 'Questions only', featured: 'Featured', read: 'Read the essay →',
+    keep: 'Keep reading', allEssays: 'All essays →', by: 'By NOA' },
+  tr: { minRead: 'dk okuma', journal: '← Yazılar', all: 'Tümü', questions: 'Sadece sorular', featured: 'Öne çıkan', read: 'Yazıyı oku →',
+    keep: 'Okumaya devam et', allEssays: 'Tüm yazılar →', by: 'NOA' },
+};
+const shortDate = (d, lang = 'en') => new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { month: 'short', day: '2-digit', year: 'numeric', timeZone: 'UTC' });
+const monthLabel = (d, lang = 'en') => new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const metaLine = (p, withCategory = true) => `${withCategory ? `${escapeHtml(p.category)} · ` : ''}${shortDate(p.date, p.lang)} · ${p.readingMinutes} ${T[p.lang].minRead}`;
+const isQuestion = (p) => p.title.includes('?');
 
 const homeImageWidths = JSON.parse(readFileSync(path.join(ROOT, 'public/assets/responsive/sources.json'), 'utf8'));
 
 // Optional pre-optimized covers: new posts safely fall back to their source image.
-const homeImage = (p, featured = false) => {
+const responsiveImage = (p, sizes) => {
   const stem = path.basename(p.image, path.extname(p.image));
   const variants = [280, 640, 960].map(w => ({ w, url: `/assets/responsive/${stem}-${w}.webp` }))
     .filter(v => existsSync(path.join(ROOT, 'public', v.url)));
   if (!variants.length) return '';
-  const sizes = featured
-    ? '(max-width: 700px) calc(100vw - 40px), (max-width: 980px) calc(100vw - 56px), (max-width: 1000px) calc((100vw - 84px) * .535 - 28px), (max-width: 1416px) calc((100vw - 124px) * .535 - 28px), 664px'
-    : '(max-width: 560px) 112px, (max-width: 980px) 180px, 120px';
   // Describe the original with its actual width so browsers select the correct density.
   return ` srcset="${variants.map(v => `${v.url} ${v.w}w`).join(', ')}, ${escapeHtml(p.image)} ${homeImageWidths[p.image] || 1200}w" sizes="${sizes}"`;
 };
+const coverImg = (p, sizes, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${escapeHtml(p.image)}"${responsiveImage(p, sizes)} alt="" width="1200" height="800" loading="lazy" decoding="async">`;
 
-const homeFeatured = (p) => `<a class="home-featured" href="/blog/${p.slug}/"><img class="home-featured-image" src="${escapeHtml(p.image)}"${homeImage(p, true)} alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="home-featured-copy"><span class="home-featured-category">${escapeHtml(p.category)}</span><strong>${escapeHtml(p.title)}</strong><span class="home-featured-excerpt">${escapeHtml(p.excerpt)}</span><span class="home-featured-meta">${formatHomeDate(p.date)} · ${p.readingMinutes} min read</span></span></a>`;
-
-const homePostRow = (p) => `<a class="home-post-row" href="/blog/${p.slug}/"><img class="home-post-image" src="${escapeHtml(p.image)}"${homeImage(p)} alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="home-post-copy"><span class="home-post-category">${escapeHtml(p.category)}</span><strong>${escapeHtml(p.title)}</strong><span class="home-post-excerpt">${escapeHtml(p.excerpt)}</span><span class="home-post-meta">${formatHomeDate(p.date)} · ${p.readingMinutes} min read</span></span></a>`;
+const homeFeatured = (p) => `<a class="home-lead" href="${postPath(p)}">${coverImg(p, '(max-width: 800px) calc(100vw - 80px), 640px')}<p class="meta">${metaLine(p)}</p><h3>${escapeHtml(p.title)}</h3><p class="ex">${escapeHtml(p.excerpt)}</p></a>`;
+const homePostRow = (p) => `<a class="row-s" href="${postPath(p)}">${coverImg(p, '120px')}<div><span class="meta">${escapeHtml(p.category)} · ${shortDate(p.date)}</span><b>${escapeHtml(p.title)}</b></div></a>`;
 
 const postPath = (p) => `${p.lang === 'tr' ? '/tr' : ''}/blog/${p.slug}/`;
 
-const postCard = (p, heading = 'h2') => `
-    <article class="blog-card">
-      <a href="${postPath(p)}">
-        <img class="blog-image" src="${escapeHtml(p.image)}" alt="" width="1200" height="800" loading="lazy" decoding="async">
-        <div class="card-copy">
-          ${meta(p)}
-          <${heading}>${escapeHtml(p.title)}</${heading}>
-          <p>${escapeHtml(p.excerpt)}</p>
-          <span class="blog-read">${p.lang === 'tr' ? 'Yazıyı oku' : 'Read the essay'} <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-    </article>`;
+// The Journal: essays hang on the line, month by month.
+function journalBody(list, lang, head) {
+  const t = T[lang];
+  const featured = list.find(p => p.featured) || list[0];
+  const themes = [...new Set(list.map(p => p.category))];
+  const months = [];
+  for (const p of list) {
+    const m = monthLabel(p.date, lang);
+    let g = months.find(x => x.m === m);
+    if (!g) months.push(g = { m, items: [] });
+    g.items.push(p);
+  }
+  const row = (p) => `<a class="row" href="${postPath(p)}" data-theme="${escapeHtml(p.category)}" data-question="${isQuestion(p) ? 1 : 0}">${coverImg(p, '(max-width: 800px) 110px, 200px')}<div><span class="meta">${metaLine(p)}</span><b>${escapeHtml(p.title)}</b><p>${escapeHtml(p.excerpt)}</p></div></a>`;
+  return `<main id="main">
+<section class="wrap jhead">${head}</section>
+<div class="wrap filters" role="group" aria-label="${lang === 'tr' ? 'Süz' : 'Filter'}"><button type="button" aria-pressed="true" data-theme="">${t.all}</button>${themes.map(c => `<button type="button" aria-pressed="false" data-theme="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('')}<span class="sep" aria-hidden="true"></span><button type="button" aria-pressed="false" data-question="1">${t.questions}</button></div>
+${featured ? `<section class="wrap feat"><a href="${postPath(featured)}" tabindex="-1" aria-hidden="true">${coverImg(featured, '(max-width: 800px) calc(100vw - 40px), 760px')}</a><div><p class="meta">${t.featured} · ${metaLine(featured)}</p><h2><a href="${postPath(featured)}">${escapeHtml(featured.title)}</a></h2><p class="ex">${escapeHtml(featured.excerpt)}</p><a class="link" href="${postPath(featured)}">${t.read}</a></div></section>` : ''}
+<div class="wrap timeline has-spine"><div class="spine" aria-hidden="true"><i></i></div>
+${months.map(g => `<section class="month stop"><div class="dot" aria-hidden="true"></div><h2>${g.m}</h2>${g.items.map(row).join('')}</section>`).join('\n')}
+</div>
+</main>`;
+}
 
 function loadPosts(dir = CONTENT_DIR, lang = 'en') {
   if (!existsSync(dir)) return [];
@@ -135,24 +149,35 @@ function replaceRegion(html, name, body) {
   return html.slice(0, startIdx + start.length) + '\n' + body + '\n    ' + html.slice(endIdx);
 }
 
-// Link to the same essay in the other language, when that edition exists.
-const langSwitch = (other) => other
-  ? `<a class="text-link lang-switch" href="${postPath(other)}" hreflang="${other.lang}" lang="${other.lang}">${other.lang === 'tr' ? 'Türkçe oku' : 'Read in English'} <span aria-hidden="true">→</span></a>`
-  : '';
+// EN / TR switch, when the other edition exists.
+const langSwitch = (p, other) => {
+  if (!other) return '';
+  const en = p.lang === 'en' ? p : other, tr = p.lang === 'tr' ? p : other;
+  return `<span class="lang"><a href="${postPath(en)}" hreflang="en" lang="en"${p.lang === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="${postPath(tr)}" hreflang="tr" lang="tr"${p.lang === 'tr' ? ' aria-current="true"' : ''}>TR</a></span>`;
+};
 
-function writePost(p, other, outDir) {
-  const tr = p.lang === 'tr';
-  const listPath = tr ? '/tr/blog/' : '/blog/';
+// Sources move to the end in small type; a paragraph that is only bold text becomes a pull quote.
+const articleHtml = (html) => html
+  .replace(/(<h[23][^>]*>(?:References|Kaynaklar)<\/h[23]>)([\s\S]*)$/, '<div class="refs">$1$2</div>')
+  .replace(/<p><strong>([^<]+)<\/strong><\/p>/g, '<p class="pull">$1</p>');
+
+function writePost(p, other, outDir, list) {
+  const t = T[p.lang];
+  const listPath = p.lang === 'tr' ? '/tr/blog/' : '/blog/';
+  const related = [...list.filter(x => x !== p && x.category === p.category), ...list.filter(x => x !== p && x.category !== p.category)].slice(0, 3);
   const dir = path.join(outDir, p.slug);
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, 'index.html'), page({
     title: `${p.title} — Not Only Artificial`, description: p.excerpt, lang: p.lang,
     alternates: other ? [{ lang: p.lang, path: postPath(p) }, { lang: other.lang, path: postPath(other) }] : undefined,
-    body: `<main id="main" class="reading-surface"><div class="wrap"><article class="post">
-  <header class="post-header"><div class="post-nav"><a class="text-link" href="${listPath}">${tr ? '← Yazılar' : '← The journal'}</a>${langSwitch(other)}</div>${meta(p)}<h1>${escapeHtml(p.title)}</h1><p class="post-deck">${escapeHtml(p.excerpt)}</p><img class="post-cover" src="${escapeHtml(p.image)}" alt="" width="1200" height="800"></header>
-  <div class="post-content">${p.html}</div>
-  <a class="button secondary back-link" href="${listPath}">${tr ? '← Tüm yazılar' : '← All articles'}</a>
-</article></div></main>`,
+    body: `<main id="main">
+<section class="col phead"><div class="top"><a href="${listPath}">${t.journal}</a>${langSwitch(p, other)}</div>
+<p class="eyebrow">${escapeHtml(p.category)}</p><h1>${escapeHtml(p.title)}</h1><p class="deck">${escapeHtml(p.excerpt)}</p><p class="meta">${t.by} · ${formatDate(p.date, p.lang)} · ${p.readingMinutes} ${t.minRead}</p></section>
+<article class="paper"><div class="read" aria-hidden="true"><i></i><b></b></div>
+<div class="col"><img class="cover" src="${escapeHtml(p.image)}" alt="" width="1200" height="800"><div class="body">${articleHtml(p.html)}</div></div>
+${related.length ? `<section class="keep" aria-labelledby="keep-title"><div class="keep-head"><h2 id="keep-title">${t.keep}</h2><a href="${listPath}">${t.allEssays}</a></div><div class="keep-grid">${related.map(r => `<a href="${postPath(r)}">${coverImg(r, '(max-width: 800px) 120px, 380px')}<div><p class="m">${metaLine(r)}</p><b>${escapeHtml(r.title)}</b><p class="x">${escapeHtml(r.excerpt)}</p></div></a>`).join('')}</div></section>` : ''}
+</article>
+</main>`,
   }));
 }
 
@@ -163,18 +188,16 @@ function build() {
   const trBySlug = new Map(trPosts.map(p => [p.slug, p]));
   rmSync(OUTPUT_DIR, { recursive: true, force: true });
   mkdirSync(OUTPUT_DIR, { recursive: true });
-  const trListLink = trPosts.length ? `<p><a class="text-link" href="/tr/blog/" hreflang="tr" lang="tr">Türkçe yazılar <span aria-hidden="true">→</span></a></p>` : '';
   writeFileSync(path.join(OUTPUT_DIR, 'index.html'), page({
     title: 'Journal — Not Only Artificial',
     description: 'Independent thinking on AI, human judgment, and what comes next.',
     alternates: trPosts.length ? [{ lang: 'en', path: '/blog/' }, { lang: 'tr', path: '/tr/blog/' }] : undefined,
-    body: `<main id="main" class="reading-surface"><div class="wrap">
-  <section class="blog-hero"><p class="eyebrow">The journal</p><h1>Towards better use of AI.</h1><p>Ideas on people, technology, and a more thoughtful future.</p>${trListLink}</section>
-  ${collaborationNote}
-  <section class="blog-list" aria-label="All articles">${posts.length ? posts.map(p => postCard(p)).join('\n') : '<p class="blog-empty">No posts yet — check back soon.</p>'}</section>
-</div></main>`,
+    body: journalBody(posts, 'en', `<p class="eyebrow">The Journal</p><h1>Towards better <em>use of AI.</em></h1>
+  <p class="intro-text">Ideas on people, technology and a more thoughtful future.</p>
+  <p class="note"><b>Human judgment. AI research. Shared work.</b> AI helps us find sources, explore connections and synthesize research. We bring context, critical judgment and editorial direction, and take responsibility for what we publish.</p>
+  ${trPosts.length ? `<a class="link other-lang" href="/tr/blog/" hreflang="tr" lang="tr">Türkçe yazılar →</a>` : ''}`),
   }));
-  for (const p of posts) writePost(p, trBySlug.get(p.slug), OUTPUT_DIR);
+  for (const p of posts) writePost(p, trBySlug.get(p.slug), OUTPUT_DIR, posts);
 
   rmSync(TR_OUTPUT_DIR, { recursive: true, force: true });
   if (trPosts.length) {
@@ -184,17 +207,16 @@ function build() {
       description: 'Yapay zekâ, insan muhakemesi ve sonrası üzerine bağımsız düşünceler.',
       lang: 'tr',
       alternates: [{ lang: 'en', path: '/blog/' }, { lang: 'tr', path: '/tr/blog/' }],
-      body: `<main id="main" class="reading-surface"><div class="wrap">
-  <section class="blog-hero"><p class="eyebrow">Yazılar</p><h1>Yapay zekâyı daha iyi kullanmaya doğru.</h1><p>İnsanlar, teknoloji ve daha düşünceli bir gelecek üzerine.</p><p><a class="text-link" href="/blog/" hreflang="en" lang="en">All essays in English <span aria-hidden="true">→</span></a></p></section>
-  <section class="blog-list" aria-label="Tüm yazılar">${trPosts.map(p => postCard(p)).join('\n')}</section>
-</div></main>`,
+      body: journalBody(trPosts, 'tr', `<p class="eyebrow">Yazılar</p><h1>Yapay zekâyı <em>daha iyi kullanmaya doğru.</em></h1>
+  <p class="intro-text">İnsanlar, teknoloji ve daha düşünceli bir gelecek üzerine.</p>
+  <a class="link other-lang" href="/blog/" hreflang="en" lang="en">All essays in English →</a>`),
     }));
-    for (const p of trPosts) writePost(p, enBySlug.get(p.slug), TR_OUTPUT_DIR);
+    for (const p of trPosts) writePost(p, enBySlug.get(p.slug), TR_OUTPUT_DIR, trPosts);
   }
   const indexPath = path.join(ROOT, 'public/index.html');
   let html = readFileSync(indexPath, 'utf8');
   const featured = posts.find(p => p.featured) || posts[0];
-  const previewPosts = posts.filter(p => !featured || p.slug !== featured.slug).slice(0, 4);
+  const previewPosts = posts.filter(p => !featured || p.slug !== featured.slug).slice(0, 3);
   html = replaceRegion(html, 'BLOG_PREVIEW', previewPosts.map(homePostRow).join('\n') || '<p class="blog-empty">No posts yet — check back soon.</p>');
   html = replaceRegion(html, 'FEATURED_POST', featured ? homeFeatured(featured) : '');
   writeFileSync(indexPath, html);
