@@ -42,7 +42,7 @@ const page = ({ title, description, body, lang = 'en', alternates }) => `<!docty
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header wrap">
   <a class="brand" href="/" aria-label="Not Only Artificial home"><img class="brand-logo" src="/assets/logo-navy.webp" alt="Not Only Artificial" width="1916" height="400"></a>
-  <nav aria-label="Main navigation"><a href="/blog/">Journal</a><a href="/approach/">Our approach</a><a href="mailto:hello@notonlyartificial.com">Say hello</a></nav>
+  <nav aria-label="Main navigation"><a href="/ai-office/">AI Office</a><a href="/blog/">Journal</a><a href="/approach/">Our approach</a><a href="mailto:hello@notonlyartificial.com">Say hello</a></nav>
 </header>
 ${body}
 <footer class="site-footer">

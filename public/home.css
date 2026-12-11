@@ -74,6 +74,25 @@
 
 }
 
+/* AI Office: the product NOA builds, between the hero and the Journal. */
+.home-product{padding-block:44px 64px}
+.home-product .journal-transition{margin-bottom:40px}
+.product-transition-label{flex:0 0 auto;font-size:.7rem;font-weight:600;line-height:1;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+/* A compact band: noticeable, but the Journal stays the main content. */
+.home-product-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px;align-items:center;padding:36px 28px 36px 48px;border-radius:16px;background:linear-gradient(120deg,#eef3fa 0%,#e3ecf8 100%)}
+.home-product-kicker{font-size:.875rem;font-weight:600;letter-spacing:.02em}
+.home-product-kicker span{font-weight:400;color:var(--ink-muted)}
+.home-product-copy h2{margin-top:12px;font-size:clamp(1.6rem,2.6vw,2.25rem);line-height:1.15;letter-spacing:-.025em}
+.home-product-copy p:not(.home-product-kicker){margin-top:14px;max-width:40ch;font-size:1rem;line-height:1.65;color:var(--ink-muted)}
+.home-product-link{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:12px 22px;border-radius:100px;background:var(--navy);color:#f8f8f6;font-size:.9rem;font-weight:500}
+.home-product-link span{transition:transform .2s}
+.home-product-link:hover span{transform:translateX(4px)}
+.home-product-shot{display:block;transition:transform .25s}
+.home-product-shot:hover{transform:translateY(-3px)}
+.home-product-shot img{width:100%;height:auto;border-radius:10px}
+@media(max-width:900px){.home-product-band{grid-template-columns:minmax(0,1fr);gap:20px;padding:32px 28px 20px}.home-product-shot{max-width:560px}}
+@media(max-width:560px){.home-product{padding-block:32px 44px}.home-product .journal-transition{margin-bottom:28px}.product-transition-label{font-size:.6rem;letter-spacing:.11em}.home-product-band{padding:26px 20px 14px;border-radius:12px}}
+
 /* Space below the hero; Journal typography and proportions come from styles.css. */
 .home-latest{padding-top:48px}
 @media(max-width:700px){.home-latest{padding-top:32px}}
