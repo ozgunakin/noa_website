@@ -47,9 +47,9 @@ Bunun için yalnızca belirli bir fiyatı değil, ücretlerin genel dağılımı
 
 Shapiro bu davranışı *Search Smuggling* olarak adlandırıyor.
 
-![Search Smuggling araştırmayı nasıl çarpıtıyor: model önce bir cevap tahmin ediyor, sonra aramalarını o cevabı doğrulayacak şekilde kuruyor.](/images/journal/how-search-smuggling-distorts-research.png)
+![Shapiro'nun sonuçları: Modellerin her düşünme seviyesinde aramalarına ne sıklıkla tahmini fiyat ekledikleri ve cevaplarının ölçütten ne kadar uzak kaldığı.](/images/journal/search-smuggling-data-tr.png)
 
-*Temsili grafik: Gösterilen dağılım fikri anlatmak içindir, Shapiro'nun verisinden alınmamıştır.*
+*Veri: Dan Shapiro, Search Smuggling (Aralık 2026).*
 
 ## Yüksek Düşünme Seviyesi Her Zaman Daha Güvenilir Değil
 

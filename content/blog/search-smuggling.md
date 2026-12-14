@@ -46,9 +46,9 @@ For that, you need to research the overall distribution of rates, not just one s
 
 Shapiro calls this behavior *Search Smuggling*.
 
-![How Search Smuggling distorts research: the model guesses an answer first, then builds its searches to confirm it.](/images/journal/how-search-smuggling-distorts-research.png)
+![Shapiro's results: how often models put a guessed price into their searches at each reasoning level, and how far their answers landed from his benchmark.](/images/journal/search-smuggling-data-en.png)
 
-*Illustrative chart: the distribution shown explains the idea and is not taken from Shapiro's data.*
+*Data: Dan Shapiro, Search Smuggling (December 2026).*
 
 ## More thinking isn't always more reliable
 
