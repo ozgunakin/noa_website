@@ -6,7 +6,6 @@ category: "AI safety"
 description: "AI is putting the future of the encryption we have trusted for years back on the agenda."
 slug: "is-the-internets-lock-breaking"
 cover_image: "/images/journal/internet-lock-cover.png"
-featured: true
 ---
 
 # Is the Internet's Lock Breaking?
