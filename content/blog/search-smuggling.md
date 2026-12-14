@@ -48,6 +48,8 @@ Shapiro calls this behavior *Search Smuggling*.
 
 ![How Search Smuggling distorts research: the model guesses an answer first, then builds its searches to confirm it.](/images/journal/how-search-smuggling-distorts-research.png)
 
+*Illustrative chart: the distribution shown explains the idea and is not taken from Shapiro's data.*
+
 ## More thinking isn't always more reliable
 
 To see whether this was a one-off mistake, Shapiro ran the same question 1,075 times across 11 different models, and examined 13,248 search queries in total.

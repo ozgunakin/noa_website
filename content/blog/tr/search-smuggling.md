@@ -49,6 +49,8 @@ Shapiro bu davranışı *Search Smuggling* olarak adlandırıyor.
 
 ![Search Smuggling araştırmayı nasıl çarpıtıyor: model önce bir cevap tahmin ediyor, sonra aramalarını o cevabı doğrulayacak şekilde kuruyor.](/images/journal/how-search-smuggling-distorts-research.png)
 
+*Temsili grafik: Gösterilen dağılım fikri anlatmak içindir, Shapiro'nun verisinden alınmamıştır.*
+
 ## Yüksek Düşünme Seviyesi Her Zaman Daha Güvenilir Değil
 
 Shapiro, bunun tek seferlik bir hata olup olmadığını anlamak için aynı soruyu 11 farklı modelle 1.075 kez çalıştırıyor ve toplam 13.248 arama sorgusunu inceliyor.
