@@ -240,6 +240,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid cur
 .ao-how-grid li+li{margin-top:6px}
 .ao-how-grid b{color:var(--fg);font-weight:600}
 .ao-how-grid .note,.ao-install .note{font-size:.85rem;color:var(--fg3)}
+.ao-open .ao-actions{justify-content:flex-start;margin-top:32px}
 .ao-why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-block:88px;border-top:1px solid var(--line)}
 .ao-why h2{margin-top:14px;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15}
 .ao-why p{color:var(--fg2);font-size:1.05rem;line-height:1.75}

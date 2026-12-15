@@ -12,12 +12,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090b">
-  <meta name="description" content="AI Office brings your projects, conversations and AI tools together on your computer. See what is running, find earlier work and pick up where you left off.">
+  <meta name="description" content="AI Office brings your projects, conversations and AI tools together on your computer. See what is running, find earlier work and pick up where you left off. Open source, Apache 2.0.">
   <title>AI Office — Your AI work, in one place. By Not Only Artificial</title>
   <link rel="canonical" href="https://notonlyartificial.com/ai-office/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Office — Your AI work, in one place.">
-  <meta property="og:description" content="Bring your projects, conversations and tools together. Pick up where you left off. By Not Only Artificial.">
+  <meta property="og:description" content="Bring your projects, conversations and tools together. Pick up where you left off. Open source, by Not Only Artificial.">
   <meta property="og:url" content="https://notonlyartificial.com/ai-office/">
   <meta property="og:image" content="https://notonlyartificial.com/images/ai-office/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -32,12 +32,13 @@
     <details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href="/ai-office/" aria-current="page">AI Office</a><a href="/blog/">Journal</a><a href="/approach/">Our Approach</a><a href="mailto:hello@notonlyartificial.com">Say hello</a></nav></details>
   </header>
   <div class="wrap ao-intro">
-    <p class="eyebrow">AI Office <span>— by NOA</span></p>
+    <p class="eyebrow">AI Office <span>— open source, by NOA</span></p>
     <h1>Your AI work,<br><em>in one place.</em></h1>
-    <p class="lead">AI Office brings your projects, conversations and AI tools together on your computer. See what is running, find what you did before, and pick up where you left off, on your Mac or your phone.</p>
+    <p class="lead">AI Office brings your projects, conversations and AI tools together on your computer. See what is running, find what you did before, and pick up where you left off, on your Mac or your phone. Open source and free to use.</p>
     <div class="ao-actions">
       <a class="btn" href="#start">Install <span aria-hidden="true">→</span></a>
       <a class="btn ghost" href="#how">How it works</a>
+      <a class="btn ghost" href="https://github.com/ozgunakin/ai-office">View on GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </div>
   <figure class="wrap ao-shot">
@@ -105,7 +106,31 @@
         <h3>Where your data lives</h3>
         <p>Sessions and settings stay on your computer. API keys go to the macOS Keychain. Your conversations go only to the AI providers you sign in to.</p>
         <p class="note">Anonymous usage counts help us improve it. You can see exactly what is sent, and turn it off.</p>
+        <p class="note">AI Office is open source (Apache 2.0), so you can check all of this <a href="https://github.com/ozgunakin/ai-office">on GitHub</a>.</p>
       </article>
+    </div>
+  </section>
+
+  <section class="wrap ao-how ao-open" id="open-source" aria-labelledby="open-title">
+    <p class="eyebrow">Open source</p>
+    <h2 id="open-title">Open code, <em>nothing hidden.</em></h2>
+    <div class="ao-how-grid">
+      <article>
+        <h3>Apache 2.0</h3>
+        <p>Use it at work, change it, build on it. The whole app is on GitHub under the Apache 2.0 license.</p>
+      </article>
+      <article>
+        <h3>See what it does</h3>
+        <p>AI Office runs on your computer and sees your sessions. You can read every line: what it stores, what it runs and what it sends.</p>
+      </article>
+      <article>
+        <h3>Built in the open</h3>
+        <p>Report a problem, ask for a feature or send a pull request. Releases, notes and the setup guide are all in the same repository.</p>
+      </article>
+    </div>
+    <div class="ao-actions">
+      <a class="btn" href="https://github.com/ozgunakin/ai-office">View on GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="https://github.com/ozgunakin/ai-office/blob/main/CONTRIBUTING.md">How to contribute</a>
     </div>
   </section>
 
@@ -120,13 +145,17 @@
       <h2 id="start-title">Install it <em>in one line.</em></h2>
       <p>Using it with a team? Tell us a little about how you work with AI today. We will help you set it up.</p>
       <a class="btn" href="mailto:hello@notonlyartificial.com?subject=AI%20Office%20for%20our%20team">Talk to us <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="https://github.com/ozgunakin/ai-office">View on GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <div class="ao-install">
       <p><b>Mac</b> · open Terminal and paste:</p>
-      <pre><code>curl -fsSL https://github.com/ozgunakin/ai-office-releases/releases/latest/download/install.sh | sh</code></pre>
-      <p><b>Windows</b> (beta) · open PowerShell and paste:</p>
-      <pre><code>irm https://github.com/ozgunakin/ai-office-releases/releases/latest/download/install.ps1 | iex</code></pre>
-      <p class="note">Homebrew, updates and release notes: <a href="https://github.com/ozgunakin/ai-office-releases">AI Office releases</a>.</p>
+      <pre><code>curl -fsSL https://github.com/ozgunakin/ai-office/releases/latest/download/install.sh | sh</code></pre>
+      <p><b>Mac with Homebrew</b> · use this or the line above, not both:</p>
+      <pre><code>brew install ozgunakin/ai-office/ai-office
+ai-office start</code></pre>
+      <p><b>Windows 10 and 11</b> (beta) · open PowerShell and paste:</p>
+      <pre><code>irm https://github.com/ozgunakin/ai-office/releases/latest/download/install.ps1 | iex</code></pre>
+      <p class="note">Then open <b>localhost:4320</b>. Update later with <code>ai-office update</code>. Source code, release notes and a step-by-step setup guide: <a href="https://github.com/ozgunakin/ai-office">AI Office on GitHub</a>.</p>
     </div>
   </section>
 </main>
