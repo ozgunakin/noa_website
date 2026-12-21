@@ -21,11 +21,14 @@ const alternateLinks = (alternates = []) => alternates
 
 const NAV = [['/ai-office/', 'AI Office', 'ai-office'], ['/blog/', 'Journal', 'journal'], ['/approach/', 'Our Approach', 'approach']];
 const navLinks = (current) => NAV.map(([href, label, key]) => `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
-const siteHeader = (current) => `<header class="site-header wrap">
+const SUBSCRIBE_URL = 'https://notonlyartificial.substack.com/subscribe';
+const subscribeLink = (lang = 'en', cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${SUBSCRIBE_URL}" target="_blank" rel="noopener">${lang === 'tr' ? 'Abone ol' : 'Subscribe'}</a>`;
+const siteHeader = (current, lang = 'en') => `<header class="site-header wrap">
   <a class="brand" href="/" aria-label="Not Only Artificial home"><img src="/assets/responsive/logo-white-576.webp" alt="Not Only Artificial" width="1889" height="398"></a>
-  <nav class="site-nav" aria-label="Main navigation">${navLinks(current)}<a class="hello" href="mailto:hello@notonlyartificial.com">Say hello</a></nav>
-  <details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation">${navLinks(current)}<a href="mailto:hello@notonlyartificial.com">Say hello</a></nav></details>
+  <nav class="site-nav" aria-label="Main navigation">${navLinks(current)}${subscribeLink(lang)}<a class="hello" href="mailto:hello@notonlyartificial.com">Say hello</a></nav>
+  <details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation">${navLinks(current)}${subscribeLink(lang)}<a href="mailto:hello@notonlyartificial.com">Say hello</a></nav></details>
 </header>`;
+const subscribeBox = (lang = 'en', dark = false) => `<aside class="subscribe-box${dark ? ' dark' : ''}"><p>${lang === 'tr' ? 'Yeni yazılar e-postana gelsin.' : 'New essays, straight to your inbox.'}</p>${subscribeLink(lang, 'btn')}${lang === 'tr' ? '<small>Yazılar İngilizce gönderilir.</small>' : ''}</aside>`;
 const siteFooter = `<footer class="site-footer wrap"><a href="/" aria-label="Not Only Artificial home"><img src="/assets/responsive/logo-white-576.webp" alt="Not Only Artificial" width="1889" height="398"></a><span>Not anti-AI. Anti AI-for-everything. · © 2026 Not Only Artificial</span></footer>`;
 
 const page = ({ title, description, body, lang = 'en', alternates, current = 'journal' }) => `<!doctype html>
@@ -48,7 +51,7 @@ const page = ({ title, description, body, lang = 'en', alternates, current = 'jo
 </head>
 <body>
 <a class="skip-link" href="#main">${lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
-${siteHeader(current)}
+${siteHeader(current, lang)}
 ${body}
 ${siteFooter}
 <script src="/site.js"></script>
@@ -99,7 +102,7 @@ function journalBody(list, lang, head) {
   }
   const row = (p) => `<a class="row" href="${postPath(p)}" data-theme="${escapeHtml(p.category)}" data-question="${isQuestion(p) ? 1 : 0}">${coverImg(p, '(max-width: 800px) 110px, 200px')}<div><span class="meta">${metaLine(p)}</span><b>${escapeHtml(p.title)}</b><p>${escapeHtml(p.excerpt)}</p></div></a>`;
   return `<main id="main">
-<section class="wrap jhead">${head}</section>
+<section class="wrap jhead">${head}${subscribeBox(lang, true)}</section>
 <div class="wrap filters" role="group" aria-label="${lang === 'tr' ? 'Süz' : 'Filter'}"><button type="button" aria-pressed="true" data-theme="">${t.all}</button>${themes.map(c => `<button type="button" aria-pressed="false" data-theme="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('')}<span class="sep" aria-hidden="true"></span><button type="button" aria-pressed="false" data-question="1">${t.questions}</button></div>
 ${featured ? `<section class="wrap feat"><a href="${postPath(featured)}" tabindex="-1" aria-hidden="true">${coverImg(featured, '(max-width: 800px) calc(100vw - 40px), 760px')}</a><div><p class="meta">${t.featured} · ${metaLine(featured)}</p><h2><a href="${postPath(featured)}">${escapeHtml(featured.title)}</a></h2><p class="ex">${escapeHtml(featured.excerpt)}</p><a class="link" href="${postPath(featured)}">${t.read}</a></div></section>` : ''}
 <div class="wrap timeline has-spine"><div class="spine" aria-hidden="true"><i></i></div>
@@ -161,6 +164,10 @@ const articleHtml = (html) => html
   .replace(/(<h[23][^>]*>(?:References|Kaynaklar)<\/h[23]>)([\s\S]*)$/, '<div class="refs">$1$2</div>')
   .replace(/<p><strong>([^<]+)<\/strong><\/p>/g, '<p class="pull">$1</p>');
 
+const withSubscribe = (html, lang) => html.includes('<div class="refs">')
+  ? html.replace('<div class="refs">', `${subscribeBox(lang)}<div class="refs">`)
+  : html + subscribeBox(lang);
+
 function writePost(p, other, outDir, list) {
   const t = T[p.lang];
   const listPath = p.lang === 'tr' ? '/tr/blog/' : '/blog/';
@@ -174,7 +181,7 @@ function writePost(p, other, outDir, list) {
 <section class="col phead"><div class="top"><a href="${listPath}">${t.journal}</a>${langSwitch(p, other)}</div>
 <p class="eyebrow">${escapeHtml(p.category)}</p><h1>${escapeHtml(p.title)}</h1><p class="deck">${escapeHtml(p.excerpt)}</p><p class="meta">${t.by} · ${formatDate(p.date, p.lang)} · ${p.readingMinutes} ${t.minRead}</p></section>
 <article class="paper"><div class="read" aria-hidden="true"><i></i><b></b></div>
-<div class="col"><img class="cover" src="${escapeHtml(p.image)}" alt="" width="1200" height="800"><div class="body">${articleHtml(p.html)}</div></div>
+<div class="col"><img class="cover" src="${escapeHtml(p.image)}" alt="" width="1200" height="800"><div class="body">${withSubscribe(articleHtml(p.html), p.lang)}</div></div>
 ${related.length ? `<section class="keep" aria-labelledby="keep-title"><div class="keep-head"><h2 id="keep-title">${t.keep}</h2><a href="${listPath}">${t.allEssays}</a></div><div class="keep-grid">${related.map(r => `<a href="${postPath(r)}">${coverImg(r, '(max-width: 800px) 120px, 380px')}<div><p class="m">${metaLine(r)}</p><b>${escapeHtml(r.title)}</b><p class="x">${escapeHtml(r.excerpt)}</p></div></a>`).join('')}</div></section>` : ''}
 </article>
 </main>`,
