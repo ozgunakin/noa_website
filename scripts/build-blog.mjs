@@ -22,12 +22,13 @@ const alternateLinks = (alternates = []) => alternates
 const NAV = [['/ai-office/', 'AI Office', 'ai-office'], ['/blog/', 'Journal', 'journal'], ['/approach/', 'Our Approach', 'approach']];
 const navLinks = (current) => NAV.map(([href, label, key]) => `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
 const SUBSCRIBE_URL = 'https://notonlyartificial.substack.com/subscribe';
-const subscribeLink = (lang = 'en', cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${SUBSCRIBE_URL}" target="_blank" rel="noopener">${lang === 'tr' ? 'Abone ol' : 'Subscribe'}</a>`;
+const subscribeLink = (lang = 'en', cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${SUBSCRIBE_URL}" target="_blank" rel="noopener" data-subscribe>${lang === 'tr' ? 'Abone ol' : 'Subscribe'}</a>`;
 const siteHeader = (current, lang = 'en') => `<header class="site-header wrap">
   <a class="brand" href="/" aria-label="Not Only Artificial home"><img src="/assets/responsive/logo-white-576.webp" alt="Not Only Artificial" width="1889" height="398"></a>
   <nav class="site-nav" aria-label="Main navigation">${navLinks(current)}${subscribeLink(lang)}<a class="hello" href="mailto:hello@notonlyartificial.com">Say hello</a></nav>
   <details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation">${navLinks(current)}${subscribeLink(lang)}<a href="mailto:hello@notonlyartificial.com">Say hello</a></nav></details>
 </header>`;
+const subscribeEmbed = (lang = 'en') => `<aside class="subscribe-embed"><iframe src="https://notonlyartificial.substack.com/embed" title="${lang === 'tr' ? 'Not Only Artificial bültenine abone ol' : 'Subscribe to Not Only Artificial'}" loading="lazy" scrolling="no"></iframe>${lang === 'tr' ? '<small>Yazılar İngilizce gönderilir.</small>' : ''}</aside>`;
 const subscribeBox = (lang = 'en', dark = false) => `<aside class="subscribe-box${dark ? ' dark' : ''}"><p>${lang === 'tr' ? 'Yeni yazılar e-postana gelsin.' : 'New essays, straight to your inbox.'}</p>${subscribeLink(lang, 'btn')}${lang === 'tr' ? '<small>Yazılar İngilizce gönderilir.</small>' : ''}</aside>`;
 const siteFooter = `<footer class="site-footer wrap"><a href="/" aria-label="Not Only Artificial home"><img src="/assets/responsive/logo-white-576.webp" alt="Not Only Artificial" width="1889" height="398"></a><span>Not anti-AI. Anti AI-for-everything. · © 2026 Not Only Artificial</span></footer>`;
 
@@ -165,8 +166,8 @@ const articleHtml = (html) => html
   .replace(/<p><strong>([^<]+)<\/strong><\/p>/g, '<p class="pull">$1</p>');
 
 const withSubscribe = (html, lang) => html.includes('<div class="refs">')
-  ? html.replace('<div class="refs">', `${subscribeBox(lang)}<div class="refs">`)
-  : html + subscribeBox(lang);
+  ? html.replace('<div class="refs">', `${subscribeEmbed(lang)}<div class="refs">`)
+  : html + subscribeEmbed(lang);
 
 function writePost(p, other, outDir, list) {
   const t = T[p.lang];

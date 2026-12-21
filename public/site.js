@@ -61,3 +61,25 @@ if (filterButtons.length) {
     });
   });
 }
+
+// Subscribe: open Substack's signup form in a centered dialog instead of leaving the page.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-subscribe]');
+  if (!a || typeof HTMLDialogElement !== 'function' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  var d = document.getElementById('sub-modal');
+  if (!d) {
+    var tr = document.documentElement.lang === 'tr';
+    d = document.createElement('dialog');
+    d.id = 'sub-modal';
+    d.className = 'sub-modal';
+    d.innerHTML = '<button type="button" aria-label="' + (tr ? 'Kapat' : 'Close') + '">×</button>' +
+      '<iframe src="https://notonlyartificial.substack.com/embed" title="' + (tr ? 'Not Only Artificial bültenine abone ol' : 'Subscribe to Not Only Artificial') + '"></iframe>';
+    d.querySelector('button').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  var menu = a.closest('details');
+  if (menu) menu.open = false;
+  d.showModal();
+});
