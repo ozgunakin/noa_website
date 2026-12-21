@@ -6,7 +6,6 @@ category: "Research"
 description: "The sources an AI shows you can be real. But the searches it ran to find them may have decided its answer from the start."
 slug: "search-smuggling"
 cover_image: "/images/journal/search-smuggling-cover.png"
-featured: true
 ---
 
 # Search Smuggling: Is AI Looking for the Truth, or Trying to Be Right?
