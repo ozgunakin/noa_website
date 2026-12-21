@@ -189,6 +189,42 @@ ${related.length ? `<section class="keep" aria-labelledby="keep-title"><div clas
   }));
 }
 
+// Full-text RSS of the English essays (also what Substack's importer reads).
+const absUrls = (html) => html.replace(/(src|href)="\/(?!\/)/g, `$1="${SITE_URL}/`);
+const cdata = (s) => `<![CDATA[${String(s).replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
+function writeFeed(posts, outDir) {
+  const items = posts.map(p => {
+    const url = `${SITE_URL}${postPath(p)}`;
+    // The source note sits right after the essay, before any references.
+    const note = `<p><em>Originally published at <a href="${url}">notonlyartificial.com</a></em></p>`;
+    const body = absUrls(p.html);
+    const refs = body.search(/<h[23][^>]*>(?:References|Kaynaklar)<\/h[23]>/);
+    const content = `<img src="${SITE_URL}${p.image}" alt="">
+${refs === -1 ? body + note : body.slice(0, refs) + note + body.slice(refs)}`;
+    return `  <item>
+    <title>${escapeHtml(p.title)}</title>
+    <link>${url}</link>
+    <guid isPermaLink="true">${url}</guid>
+    <pubDate>${new Date(`${p.date}T09:00:00Z`).toUTCString()}</pubDate>
+    <category>${escapeHtml(p.category)}</category>
+    <description>${escapeHtml(p.excerpt)}</description>
+    <content:encoded>${cdata(content)}</content:encoded>
+  </item>`;
+  }).join('\n');
+  writeFileSync(path.join(outDir, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Not Only Artificial — The Journal</title>
+  <link>${SITE_URL}/blog/</link>
+  <atom:link href="${SITE_URL}/blog/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>Thoughtful essays on AI, work and human judgment.</description>
+  <language>en</language>
+${items}
+</channel>
+</rss>
+`);
+}
+
 function build() {
   const posts = loadPosts();
   const trPosts = loadPosts(TR_CONTENT_DIR, 'tr');
@@ -206,6 +242,7 @@ function build() {
   ${trPosts.length ? `<a class="link other-lang" href="/tr/blog/" hreflang="tr" lang="tr">Türkçe yazılar →</a>` : ''}`),
   }));
   for (const p of posts) writePost(p, trBySlug.get(p.slug), OUTPUT_DIR, posts);
+  writeFeed(posts, OUTPUT_DIR);
 
   rmSync(TR_OUTPUT_DIR, { recursive: true, force: true });
   if (trPosts.length) {
