@@ -4,7 +4,7 @@ date: "2026-12-21"
 author: "NOA"
 category: "Work & AI"
 description: "Yapay zekâ üretimi hızlandırdı. Peki düşünmeye ayırdığımız zamana ne oldu?"
-slug: "the-iteration-trap"
+slug: "the-iteration-pit"
 lang: "tr"
 cover_image: "/images/journal/iteration-trap-cover.png"
 ---
@@ -73,7 +73,7 @@ AI ile çalışırken kendimi bir **İterasyon Çukuru** içinde buluyorum. Yeni
 
 Yazılımda teknik borç nasıl birikiyorsa, AI ile çalışırken de kararlarımızda benzer bir borç birikebiliyor. Gerekçesi unutulan mimari değişiklikler ve gereksiz sistemler, sonradan yeniden çalışma olarak karşımıza çıkıyor.
 
-## İterasyon Çukurundan Çıkmak
+## İterasyon Çukuru'ndan Çıkmak
 
 Artık yeni bir versiyon istemeden önce daha fazla sorgulamaya çalışıyorum: Mevcut çözüm neden yetersiz? Gerçekten değiştirmemiz gerekiyor mu? Bu değişikliği gerektiren yeni bilgi ne?
 
@@ -85,7 +85,7 @@ Bu arada kayıtlarda küçük bir ayrıntı daha vardı.
 
 Ajan, iş oturumlarında **48 kez "Haklısın"** demişti.
 
-Her "Haklısın" gereksiz bir iterasyon demek değil. Ama görünüşe göre iterasyon çukurundan çıkmak, onun hakkında yazmaktan biraz daha zor.
+Her "Haklısın" gereksiz bir iterasyon demek değil. Ama görünüşe göre İterasyon Çukuru'ndan çıkmak, onun hakkında yazmaktan biraz daha zor.
 
 Yapay zekâ bize düşünmek için daha fazla zaman kazandırabilecek bir teknoloji.
 

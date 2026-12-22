@@ -1,15 +1,15 @@
 ---
-title: "Two Months with AI Agents: The Iteration Trap"
+title: "Two Months with AI Agents: The Iteration Pit"
 date: "2026-12-21"
 author: "NOA"
 category: "Work & AI"
 description: "AI made producing faster. So what happened to the time we spend thinking?"
-slug: "the-iteration-trap"
+slug: "the-iteration-pit"
 cover_image: "/images/journal/iteration-trap-cover.png"
 featured: true
 ---
 
-# Two Months with AI Agents: The Iteration Trap
+# Two Months with AI Agents: The Iteration Pit
 
 Sometimes the brief I should have written before starting only takes shape by the third or fourth version.
 
@@ -69,11 +69,11 @@ Now I sometimes hand over an incomplete brief, thinking "we can always fix it la
 
 Of course, learning by trying is valuable. But iterating to learn is different from doing the same work over and over because we postponed the thinking.
 
-Working with AI, I find myself in an **Iteration Trap**. As producing a new version gets easier, I sometimes put off stopping to think about what I'm changing and why.
+Working with AI, I find myself in **The Iteration Pit**. As producing a new version gets easier, I sometimes put off stopping to think about what I'm changing and why.
 
 Just as technical debt builds up in software, a similar debt can build up in our decisions when working with AI. Architecture changes whose reasons we've forgotten and unnecessary systems come back to us later as rework.
 
-## Getting out of the iteration trap
+## Getting out of The Iteration Pit
 
 Now I try to question more before asking for a new version: Why is the current solution not enough? Do we really need to change it? What new information calls for this change?
 
@@ -85,7 +85,7 @@ There was one more small detail in the logs.
 
 In my work sessions, the agent said **"You're right" 48 times**.
 
-Not every "You're right" means an unnecessary iteration. But apparently, getting out of the iteration trap is a little harder than writing about it.
+Not every "You're right" means an unnecessary iteration. But apparently, getting out of The Iteration Pit is a little harder than writing about it.
 
 AI is a technology that could give us more time to think.
 

@@ -1,5 +1,27 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/blog/the-iteration-trap/",
+      "destination": "/blog/the-iteration-pit/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/the-iteration-trap",
+      "destination": "/blog/the-iteration-pit/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/blog/the-iteration-trap/",
+      "destination": "/tr/blog/the-iteration-pit/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/blog/the-iteration-trap",
+      "destination": "/tr/blog/the-iteration-pit/",
+      "permanent": true
+    }
+  ]
 }
