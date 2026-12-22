@@ -69,7 +69,7 @@ Eskiden yanlış bir başlangıcın maliyeti yüksekti. Bu yüzden ne istediğim
 
 Elbette deneyerek öğrenmek değerli. Ama öğrenmek için iterasyon yapmakla, düşünmeyi ertelediğimiz için aynı işi tekrar tekrar yapmak farklı şeyler.
 
-AI ile çalışırken kendimi bir **İterasyon Çukuru** içinde buluyorum. Yeni bir versiyon üretmek kolaylaştıkça, bazen durup neyi neden değiştirdiğimi düşünmeyi erteliyorum.
+Ben buna **İterasyon Çukuru** diyorum. AI ile çalışırken kendimi sık sık bu çukurda buluyorum: yeni bir versiyon üretmek kolaylaştıkça, bazen durup neyi neden değiştirdiğimi düşünmeyi erteliyorum.
 
 Yazılımda teknik borç nasıl birikiyorsa, AI ile çalışırken de kararlarımızda benzer bir borç birikebiliyor. Gerekçesi unutulan mimari değişiklikler ve gereksiz sistemler, sonradan yeniden çalışma olarak karşımıza çıkıyor.
 
