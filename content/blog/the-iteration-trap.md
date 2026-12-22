@@ -69,7 +69,7 @@ Now I sometimes hand over an incomplete brief, thinking "we can always fix it la
 
 Of course, learning by trying is valuable. But iterating to learn is different from doing the same work over and over because we postponed the thinking.
 
-Working with AI, I find myself in an **iteration trap**. As producing a new version gets easier, I sometimes put off stopping to think about what I'm changing and why.
+Working with AI, I find myself in an **Iteration Trap**. As producing a new version gets easier, I sometimes put off stopping to think about what I'm changing and why.
 
 Just as technical debt builds up in software, a similar debt can build up in our decisions when working with AI. Architecture changes whose reasons we've forgotten and unnecessary systems come back to us later as rework.
 
