@@ -83,3 +83,20 @@ document.addEventListener('click', function (e) {
   if (menu) menu.open = false;
   d.showModal();
 });
+
+// Video: the YouTube player loads only when the visitor presses play (nothing from YouTube before that).
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-yt]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+  f.title = a.getAttribute('aria-label').replace(/^Play the video: /, '');
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  var box = document.createElement('div');
+  box.className = 'ao-player';
+  box.appendChild(f);
+  a.replaceWith(box);
+});
