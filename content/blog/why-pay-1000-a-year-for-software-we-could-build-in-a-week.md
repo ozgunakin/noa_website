@@ -5,7 +5,7 @@ author: "NOA"
 category: "Work & AI"
 description: "AI is changing how companies decide what software to buy. But is building our own really the better deal?"
 slug: "why-pay-1000-a-year-for-software-we-could-build-in-a-week"
-cover_image: "/images/journal/build-or-buy-software-cover.png"
+cover_image: "/images/journal/build-or-buy-software-cover.jpg"
 featured: true
 ---
 

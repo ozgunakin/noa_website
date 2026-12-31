@@ -6,7 +6,7 @@ category: "Work & AI"
 description: "AI, şirketlerin yazılım satın alma kararlarını değiştiriyor. Peki kendi yazılımımızı geliştirmek gerçekten daha mı avantajlı?"
 slug: "why-pay-1000-a-year-for-software-we-could-build-in-a-week"
 lang: "tr"
-cover_image: "/images/journal/build-or-buy-software-cover.png"
+cover_image: "/images/journal/build-or-buy-software-cover.jpg"
 ---
 
 # Bir Haftada Yapacağımız Yazılıma Neden Yılda 1.000 Dolar Ödeyelim?
