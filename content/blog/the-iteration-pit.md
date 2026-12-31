@@ -6,7 +6,6 @@ category: "Work & AI"
 description: "AI made producing faster. So what happened to the time we spend thinking?"
 slug: "the-iteration-pit"
 cover_image: "/images/journal/iteration-trap-cover.png"
-featured: true
 ---
 
 # Two Months with AI Agents: The Iteration Pit
