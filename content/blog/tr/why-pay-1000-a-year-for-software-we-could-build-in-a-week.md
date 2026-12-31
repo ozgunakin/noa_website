@@ -1,5 +1,5 @@
 ---
-title: "Bir Haftada Yapacağımız Yazılıma Neden Yılda 1000 Dolar Ödeyelim?"
+title: "Bir Haftada Yapacağımız Yazılıma Neden Yılda 1.000 Dolar Ödeyelim?"
 date: "2026-12-31"
 author: "NOA"
 category: "Work & AI"
@@ -9,7 +9,7 @@ lang: "tr"
 cover_image: "/images/journal/build-or-buy-software-cover.png"
 ---
 
-# Bir Haftada Yapacağımız Yazılıma Neden Yılda 1000 Dolar Ödeyelim?
+# Bir Haftada Yapacağımız Yazılıma Neden Yılda 1.000 Dolar Ödeyelim?
 
 Bir yazılıma ihtiyacımız olduğunda eskiden ilk sorumuz genellikle aynıydı: "Hangi ürünü satın almalıyız?"
 
@@ -17,7 +17,7 @@ Alternatifleri inceler, özelliklerini karşılaştırır, lisans maliyetlerini 
 
 Son zamanlarda ise kendimi farklı bir soru sorarken buluyorum: **"Bunu neden kendimiz geliştirmiyoruz?"**
 
-Bir yazılıma yıllık bin dolar ödemek yerine, AI ajanlarıyla bir haftada ihtiyacımız olan özellikleri geliştirebileceğimizi düşündüğümüzde, satın alma kararı eskisi kadar açık görünmüyor.
+Bir yazılıma yıllık 1.000 dolar ödemek yerine, AI ajanlarıyla bir haftada ihtiyacımız olan özellikleri geliştirebileceğimizi düşündüğümüzde, satın alma kararı eskisi kadar açık görünmüyor.
 
 Kendi şirketimizde de bazı yazılımları satın almak yerine içeride geliştirmeyi tercih ettiğimiz oluyor. Başka şirketlerde de benzer kararların alındığını duyuyorum.
 
@@ -73,7 +73,7 @@ Bütün yazılımların şirketlerin içine döneceğini düşünmüyorum. Ama y
 
 ## Asıl Soru Değişiyor
 
-Yıllık bin dolar ödediğimiz bir yazılımı bir haftada geliştirebilmemiz, onu yapmamız gerektiğini göstermiyor. Bir haftalık mühendislik maliyeti bile bu bedeli aşabilir; bakım ve güvenlik henüz başlamadı.
+Yıllık 1.000 dolar ödediğimiz bir yazılımı bir haftada geliştirebilmemiz, onu yapmamız gerektiğini göstermiyor. Bir haftalık mühendislik maliyeti bile bu bedeli aşabilir; bakım ve güvenlik henüz başlamadı.
 
 Öte yandan, şirkete özgü gerçek bir ihtiyacı sade bir çözümle karşılamak büyük avantaj sağlayabilir.
 
